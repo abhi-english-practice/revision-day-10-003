@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentence Construction Dossier</title>
+<style>
+:root{
+  --paper:#f4efe3; --ink:#1f2a2d; --muted:#6b716f; --line:#bdb6a7;
+  --accent:#7b3f2f; --accent2:#284d4a; --card:#fffdf8; --ok:#2f6b4f; --bad:#9a3b32;
+  --shadow:0 10px 30px rgba(31,42,45,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#e9e2d3,#f5f1e8 280px);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 70px}
+header{border:1px solid #a99e8d;background:#efe7d7;padding:30px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:10px;border:1px solid rgba(123,63,47,.35);pointer-events:none}
+.kicker{font:700 12px/1.2 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(30px,5vw,54px);margin:8px 0 6px;font-weight:600;letter-spacing:-.025em}
+.subtitle{max-width:760px;color:#4e5654;font-size:17px;line-height:1.6}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.badge{font:700 12px Arial,sans-serif;border:1px solid #928676;padding:7px 10px;background:#f8f4eb}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.nav button,.btn{border:1px solid #7e7669;background:#f8f4eb;color:var(--ink);padding:10px 14px;font:700 13px Arial,sans-serif;cursor:pointer}
+.nav button.active,.btn.primary{background:var(--ink);color:white;border-color:var(--ink)}
+.panel{display:none}.panel.active{display:block}
+.section-head{display:flex;justify-content:space-between;gap:18px;align-items:end;margin:30px 0 14px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.section-head h2{margin:0;font-size:28px;font-weight:600}
+.section-head p{margin:5px 0 0;color:var(--muted)}
+.counter{font:700 13px Arial,sans-serif;white-space:nowrap}
+.progress{height:8px;border:1px solid #9d9587;background:#eee8dc;margin:10px 0 22px}
+.progress>div{height:100%;width:0;background:var(--accent2);transition:.25s}
+.card{background:var(--card);border:1px solid #a9a192;padding:22px;margin:14px 0;box-shadow:0 5px 18px rgba(0,0,0,.035)}
+.qtop{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.qno{font:700 11px Arial,sans-serif;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.vi{font-size:18px;margin:8px 0 14px;line-height:1.45}
+.tokens,.answer-zone{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;padding:10px;border:1px dashed #9e9586;background:#f8f4ea}
+.answer-zone{margin:10px 0;background:#fff}
+.token{padding:9px 11px;border:1px solid #8f877a;background:white;cursor:grab;font:600 14px Arial,sans-serif;user-select:none}
+.token:active{cursor:grabbing}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.feedback{display:none;margin-top:12px;padding:12px 14px;border-left:4px solid #888;background:#f3efe7;font:14px/1.5 Arial,sans-serif}
+.feedback.show{display:block}.feedback.ok{border-color:var(--ok)}.feedback.bad{border-color:var(--bad)}
+.note{font-size:12px;color:#6a6e69;margin-top:8px}
+.typing{width:100%;min-height:56px;padding:12px 14px;border:1px solid #8f877a;background:white;font:16px/1.45 Georgia,"Times New Roman",serif;resize:vertical}
+.answer-reveal{margin-top:8px;font:600 14px Arial,sans-serif;color:var(--accent2)}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat{border:1px solid #a49b8e;background:#f8f4eb;padding:18px}
+.stat b{display:block;font-size:28px;margin-bottom:4px}
+.small{font:12px Arial,sans-serif;color:var(--muted)}
+footer{margin-top:35px;border-top:1px solid #aaa190;padding-top:14px;color:#777;font-size:12px}
+@media(max-width:720px){
+  header{padding:24px 20px}.section-head{align-items:start;flex-direction:column}
+  .summary{grid-template-columns:1fr}.card{padding:16px}.vi{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">Cambridge-style practice dossier</div>
+<h1>Sentence Construction Dossier</h1>
+<div class="subtitle">Word Order & Translation Practice · 40 Tasks</div>
+<div class="meta">
+  <span class="badge">20 Drag & Drop</span>
+  <span class="badge">20 Typing Translation</span>
+  <span class="badge">Grammar + Collocation Review</span>
+</div>
+</header>
+
+<div class="nav">
+<button class="active" data-tab="order">01 · Sentence Order</button>
+<button data-tab="typing">02 · Translation Typing</button>
+<button data-tab="report">03 · Progress</button>
+</div>
+
+<section id="order" class="panel active">
+<div class="section-head">
+<div><h2>Sentence Order</h2><p>Kéo thả hoặc bấm từng mảnh để sắp xếp thành câu đúng.</p></div>
+<div class="counter"><span id="orderDone">0</span>/20 completed</div>
+</div>
+<div class="progress"><div id="orderBar"></div></div>
+<div id="orderList"></div>
+</section>
+
+<section id="typing" class="panel">
+<div class="section-head">
+<div><h2>Translation Typing</h2><p>Dịch câu Việt → Anh. Hệ thống bỏ qua khác biệt về chữ hoa, dấu câu và khoảng trắng.</p></div>
+<div class="counter"><span id="typingDone">0</span>/20 completed</div>
+</div>
+<div class="progress"><div id="typingBar"></div></div>
+<div id="typingList"></div>
+</section>
+
+<section id="report" class="panel">
+<div class="section-head"><div><h2>Progress Report</h2><p>Tổng hợp kết quả của cả hai dạng bài.</p></div></div>
+<div class="summary">
+<div class="stat"><b id="totalDone">0/40</b><span class="small">Completed</span></div>
+<div class="stat"><b id="totalCorrect">0</b><span class="small">Correct</span></div>
+<div class="stat"><b id="accuracy">0%</b><span class="small">Accuracy</span></div>
+</div>
+<button class="btn" id="resetAll">Reset all practice</button>
+</section>
+
+<footer>Sentence Construction Dossier · Revision Practice</footer>
+</div>
+
+<script>
+const orderItems = [{"vi": "Tôi đón em gái ở thư viện sau giờ học.", "sentence": "I pick up my sister from the library after class.", "note": "pick somebody up from + place"}, {"vi": "Bố tôi đón tôi ở trạm xe buýt lúc 5 giờ.", "sentence": "My father picks me up at the bus stop at 5 p.m.", "note": "pick + pronoun + up"}, {"vi": "Các cầu thủ khởi động trước trận đấu.", "sentence": "The players warm up before the match.", "note": "plural subject + warm up"}, {"vi": "Anh ấy luôn khởi động trước khi chạy.", "sentence": "He always warms up before running.", "note": "before + V-ing"}, {"vi": "Huấn luyện viên yêu cầu mọi người khởi động.", "sentence": "The coach asks everyone to warm up.", "note": "ask somebody to + V"}, {"vi": "Chúng tôi khởi hành đến sân bay lúc 6 giờ.", "sentence": "We set off for the airport at 6 a.m.", "note": "set off for + place"}, {"vi": "Cô ấy khởi hành đến bệnh viện sau bữa sáng.", "sentence": "She sets off for the hospital after breakfast.", "note": "set off for + place"}, {"vi": "Họ bắt đầu một chuyến đi cắm trại.", "sentence": "They set off on a camping trip.", "note": "set off on + trip"}, {"vi": "Bọn trẻ bắt đầu một chuyến phiêu lưu ngắn.", "sentence": "The children set off on a short adventure.", "note": "set off on + adventure"}, {"vi": "Gia đình tôi bắt đầu một hành trình dài.", "sentence": "My family sets off on a long journey.", "note": "set off on + journey"}, {"vi": "Ngày mai chúng tôi sẽ bắt đầu một chuyến đi xe đạp đã lên kế hoạch.", "sentence": "We are setting off on a cycling trip tomorrow.", "note": "planned future: be + V-ing"}, {"vi": "Họ khởi hành đến nhà ga trước khi trời tối.", "sentence": "They set off for the station before dark.", "note": "set off for + place"}, {"vi": "Đây là bàn của tôi. Cái kia là của bạn.", "sentence": "This is my desk. That is yours.", "note": "my + noun; yours alone"}, {"vi": "Đây là nhà của cô ấy. Cái kia là của tôi.", "sentence": "This is her house. That is mine.", "note": "her + noun; mine alone"}, {"vi": "Các con tôi dọn đồ chơi sau khi chơi.", "sentence": "My children tidy up their toys after playing.", "note": "tidy up + after V-ing"}, {"vi": "Cô ấy sắp xếp bàn học mỗi ngày.", "sentence": "She tidies up her desk every day.", "note": "she + tidies up"}, {"vi": "Anh ấy đang sắp xếp tủ quần áo.", "sentence": "He is tidying up the wardrobe.", "note": "is + tidying"}, {"vi": "Mẹ tôi lau dọn nhà bếp sau bữa tối.", "sentence": "My mother cleans up the kitchen after dinner.", "note": "clean up = remove dirt"}, {"vi": "Chúng tôi làm sạch sàn sau cơn mưa.", "sentence": "We clean up the floor after the rain.", "note": "clean up + place"}, {"vi": "Cô giáo yêu cầu học sinh sắp xếp sách trước khi rời lớp.", "sentence": "The teacher asks the students to tidy up their books before leaving the class.", "note": "ask + object + to V; before V-ing"}];
+const typingItems = [{"vi": "Tôi thường đón các con ở trường vào mỗi buổi chiều.", "answers": ["I usually pick up my children from school every afternoon."], "note": "pick up ... from school"}, {"vi": "Bạn đón em trai lúc mấy giờ?", "answers": ["What time do you pick up your brother?"], "note": "What time do you + V?"}, {"vi": "Anh ấy đang đợi ngoài trường để đón con.", "answers": ["He is waiting outside the school to pick up his child.", "He is waiting outside the school to pick up his children."], "note": "is waiting ... to pick up"}, {"vi": "Các vận động viên khởi động trước cuộc đua.", "answers": ["The athletes warm up before the race.", "The runners warm up before the race."], "note": "warm up before + noun"}, {"vi": "Cô ấy luôn khởi động trước khi chạy bộ.", "answers": ["She always warms up before going for a run.", "She always warms up before running."], "note": "before + V-ing"}, {"vi": "Huấn luyện viên yêu cầu mọi người khởi động trước giải đấu.", "answers": ["The coach asks everyone to warm up before the tournament."], "note": "ask somebody to + V"}, {"vi": "Chúng tôi khởi hành trước khi mặt trời mọc để tránh nóng.", "answers": ["We set off before sunrise to avoid the heat."], "note": "set off before sunrise"}, {"vi": "Những người đi bộ đường dài khởi hành lúc rạng đông.", "answers": ["The hikers set off at dawn."], "note": "at dawn"}, {"vi": "Cô ấy khởi hành đi làm lúc 7 giờ sáng.", "answers": ["She sets off for work at 7 a.m."], "note": "set off for work"}, {"vi": "Gia đình tôi khởi hành đến bãi biển sau bữa sáng.", "answers": ["My family sets off for the beach after breakfast."], "note": "set off for + place"}, {"vi": "Chúng tôi bắt đầu một chuyến đi cắm trại.", "answers": ["We set off on a camping trip."], "note": "set off on + trip"}, {"vi": "Những đứa trẻ bắt đầu một cuộc phiêu lưu ngắn.", "answers": ["The children set off on a short adventure."], "note": "set off on + adventure"}, {"vi": "Họ bắt đầu một hành trình dài.", "answers": ["They set off on a long journey."], "note": "set off on + journey"}, {"vi": "Lớp chúng tôi bắt đầu chuyến tham quan của trường hôm qua.", "answers": ["My class set off on a school trip yesterday.", "Our class set off on a school trip yesterday."], "note": "past: set off"}, {"vi": "Đây là bàn của tôi. Cái kia là của bạn.", "answers": ["This is my desk. That is yours."], "note": "my / yours"}, {"vi": "Đây là nhà của cô ấy. Cái kia là của tôi.", "answers": ["This is her house. That is mine."], "note": "her / mine"}, {"vi": "Tôi dọn phòng ngủ trước khi đi ngủ.", "answers": ["I tidy up my bedroom before going to bed."], "note": "tidy up; before V-ing"}, {"vi": "Các con dọn đồ chơi sau khi chơi.", "answers": ["My children tidy up their toys after playing."], "note": "their toys; after V-ing"}, {"vi": "Mẹ lau dọn nhà bếp sau bữa tối.", "answers": ["My mother cleans up the kitchen after dinner."], "note": "clean up kitchen"}, {"vi": "Tôi sắp xếp lại giá sách vì những quyển sách đang để lung tung.", "answers": ["I tidy up the bookshelf because the books are messy."], "note": "messy objects → tidy up"}];
+
+const state = {
+  order: Array(orderItems.length).fill(null).map(()=>({done:false,correct:false})),
+  typing: Array(typingItems.length).fill(null).map(()=>({done:false,correct:false}))
+};
+
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const norm=s=>s.toLowerCase()
+ .replace(/[“”"]/g,"").replace(/[’]/g,"'")
+ .replace(/[.,!?;:]/g,"")
+ .replace(/\s+/g," ").trim();
+
+function tokenize(sentence){
+  return sentence.match(/\b(?:[A-Za-z]+(?:'[A-Za-z]+)?|\d+(?:\.\d+)?|a\.m\.|p\.m\.)\b|[.!?]/g) || [];
+}
+
+function renderOrder(){
+ const host=document.getElementById('orderList'); host.innerHTML='';
+ orderItems.forEach((q,i)=>{
+   const words=shuffle(tokenize(q.sentence).map((t,idx)=>({t,id:i+'-'+idx+'-'+Math.random()})));
+   const card=document.createElement('div'); card.className='card';
+   card.innerHTML=`
+    <div class="qtop"><div class="qno">Order ${String(i+1).padStart(2,'0')}</div><div class="small">${q.note}</div></div>
+    <div class="vi">${q.vi}</div>
+    <div class="tokens" id="pool-${i}"></div>
+    <div class="answer-zone" id="zone-${i}" data-index="${i}"></div>
+    <div class="controls">
+      <button class="btn primary" data-check="${i}">Check</button>
+      <button class="btn" data-reset="${i}">Reset</button>
+    </div>
+    <div class="feedback" id="fb-o-${i}"></div>`;
+   host.appendChild(card);
+   const pool=card.querySelector('#pool-'+i), zone=card.querySelector('#zone-'+i);
+   words.forEach(w=>pool.appendChild(makeToken(w.t,w.id)));
+   [pool,zone].forEach(el=>{
+      el.addEventListener('dragover',e=>e.preventDefault());
+      el.addEventListener('drop',e=>{
+        e.preventDefault(); const id=e.dataTransfer.getData('text/plain');
+        const tok=document.querySelector(`[data-id="${id}"]`); if(tok) el.appendChild(tok);
+      });
+   });
+ });
+ host.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>checkOrder(+b.dataset.check));
+ host.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>resetOrder(+b.dataset.reset));
+}
+
+function makeToken(text,id){
+ const el=document.createElement('span'); el.className='token'; el.textContent=text; el.draggable=true; el.dataset.id=id;
+ el.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',id));
+ el.addEventListener('click',()=>{
+   const parent=el.parentElement;
+   const card=el.closest('.card');
+   const pool=card.querySelector('.tokens'), zone=card.querySelector('.answer-zone');
+   (parent===pool?zone:pool).appendChild(el);
+ });
+ return el;
+}
+
+function assembled(i){
+ return [...document.querySelector(`#zone-${i}`).children].map(x=>x.textContent).join(' ')
+   .replace(/\s+([.!?])/g,'$1').trim();
+}
+function checkOrder(i){
+ const got=assembled(i), ok=norm(got)===norm(orderItems[i].sentence);
+ state.order[i]={done:true,correct:ok};
+ const fb=document.getElementById('fb-o-'+i);
+ fb.className='feedback show '+(ok?'ok':'bad');
+ fb.innerHTML=ok?`✓ Correct<div class="note">${orderItems[i].note}</div>`:
+ `✗ Try again<br><span class="answer-reveal">${orderItems[i].sentence}</span><div class="note">${orderItems[i].note}</div>`;
+ update();
+}
+function resetOrder(i){
+ const pool=document.querySelector(`#pool-${i}`), zone=document.querySelector(`#zone-${i}`);
+ shuffle([...pool.children,...zone.children]).forEach(x=>pool.appendChild(x));
+ const fb=document.getElementById('fb-o-'+i); fb.className='feedback'; fb.innerHTML='';
+ state.order[i]={done:false,correct:false}; update();
+}
+
+function renderTyping(){
+ const host=document.getElementById('typingList'); host.innerHTML='';
+ typingItems.forEach((q,i)=>{
+  const card=document.createElement('div'); card.className='card';
+  card.innerHTML=`
+   <div class="qtop"><div class="qno">Translation ${String(i+1).padStart(2,'0')}</div><div class="small">${q.note}</div></div>
+   <div class="vi">${q.vi}</div>
+   <textarea class="typing" id="type-${i}" placeholder="Type your English sentence here..."></textarea>
+   <div class="controls">
+    <button class="btn primary" data-tcheck="${i}">Check</button>
+    <button class="btn" data-clear="${i}">Clear</button>
+   </div>
+   <div class="feedback" id="fb-t-${i}"></div>`;
+  host.appendChild(card);
+ });
+ host.querySelectorAll('[data-tcheck]').forEach(b=>b.onclick=()=>checkTyping(+b.dataset.tcheck));
+ host.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>clearTyping(+b.dataset.clear));
+}
+
+function checkTyping(i){
+ const val=document.getElementById('type-'+i).value;
+ const ok=typingItems[i].answers.some(a=>norm(a)===norm(val));
+ state.typing[i]={done:true,correct:ok};
+ const fb=document.getElementById('fb-t-'+i);
+ fb.className='feedback show '+(ok?'ok':'bad');
+ fb.innerHTML=ok?`✓ Correct<div class="note">${typingItems[i].note}</div>`:
+ `✗ Check the model answer.<div class="answer-reveal">${typingItems[i].answers[0]}</div><div class="note">${typingItems[i].note}</div>`;
+ update();
+}
+function clearTyping(i){
+ document.getElementById('type-'+i).value='';
+ const fb=document.getElementById('fb-t-'+i); fb.className='feedback'; fb.innerHTML='';
+ state.typing[i]={done:false,correct:false}; update();
+}
+
+function update(){
+ const od=state.order.filter(x=>x.done).length, td=state.typing.filter(x=>x.done).length;
+ const correct=[...state.order,...state.typing].filter(x=>x.done&&x.correct).length;
+ const done=od+td;
+ document.getElementById('orderDone').textContent=od;
+ document.getElementById('typingDone').textContent=td;
+ document.getElementById('orderBar').style.width=(od/20*100)+'%';
+ document.getElementById('typingBar').style.width=(td/20*100)+'%';
+ document.getElementById('totalDone').textContent=done+'/40';
+ document.getElementById('totalCorrect').textContent=correct;
+ document.getElementById('accuracy').textContent=(done?Math.round(correct/done*100):0)+'%';
+}
+document.querySelectorAll('.nav button').forEach(btn=>btn.onclick=()=>{
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active'); document.getElementById(btn.dataset.tab).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('resetAll').onclick=()=>{
+ if(confirm('Reset all answers and scores?')){
+   state.order=state.order.map(()=>({done:false,correct:false}));
+   state.typing=state.typing.map(()=>({done:false,correct:false}));
+   renderOrder(); renderTyping(); update();
+ }
+};
+renderOrder(); renderTyping(); update();
+</script>
+</body>
+</html>
